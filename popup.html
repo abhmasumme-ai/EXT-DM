@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="top-left">
+      <!-- Logo (drop-shadow ছাড়া) -->
+      <img src="icons/icon128.png" class="logo" alt="Eagle Logo">
+
+      <!-- Progress Circle: Grey ও Cyan রিংয়ের মাঝে Gap -->
+      <svg class="proxy-btn" id="openHttpBtn" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="16"
+                stroke="#8a8f98"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="82 19"
+                transform="rotate(-55 22 22)" />
+        <circle cx="22" cy="22" r="9.5"
+                stroke="#00c8ff"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-dasharray="42 18"
+                transform="rotate(35 22 22)" />
+      </svg>
+    </div>
+
+    <div class="top-right">
+      <div class="activate-wrap">
+        <span>Activate App</span>
+        <div class="toggle" id="activateToggle" title="Activate App"></div>
+      </div>
+
+      <!-- Share Icon -->
+      <svg class="icon-btn" id="shareBtn" viewBox="0 0 24 24" fill="none">
+        <circle cx="18" cy="5" r="2.8" fill="#d0d0d0"/>
+        <circle cx="6" cy="12" r="2.8" fill="#d0d0d0"/>
+        <circle cx="18" cy="19" r="2.8" fill="#d0d0d0"/>
+        <path d="M8.4 10.7L15.6 6.3M8.4 13.3L15.6 17.7"
+              stroke="#d0d0d0" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Popout Icon (আলাদা উইন্ডোতে খুলবে) -->
+      <svg class="icon-btn" id="popoutBtn" viewBox="0 0 24 24" fill="none">
+        <path d="M9 4H16C18.2 4 20 5.8 20 8V15C20 17.2 18.2 19 16 19H9"
+              stroke="#d0d0d0" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M9 13L14.5 7.5"
+              stroke="#d0d0d0" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11 7.5H14.5V11"
+              stroke="#d0d0d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="4" y="13" width="5.5" height="5.5" rx="1.2"
+              stroke="#d0d0d0" stroke-width="1.8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- VIEW 1: LICENSE KEY -->
+  <div class="view active" id="view-license">
+    <div class="license-row">
+      <input class="license-input" id="licenseInput" placeholder="INPUT LICENSE KEY" />
+      <button class="btn-cyan apply-btn" id="applyLicenseBtn">APPLY</button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: MAIN DASHBOARD -->
+  <div class="view" id="view-main">
+    <div class="change-mode" id="changeModeBtn">
+      <span>Change mode</span>
+      <span class="arrow">⇄</span>
+    </div>
+
+    <div class="row-2col">
+      <div>
+        <div class="field-label">wallet type</div>
+        <div class="field-value">
+          <select id="walletSelect">
+            <option>Main account (INR)</option>
+            <option>Bonus account</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">input bet amount</div>
+        <div class="field-value">
+          <input type="text" id="betAmount" class="amount-input" value="10000" />
+        </div>
+      </div>
+    </div>
+
+    <div class="center-small">when changing the coefficient</div>
+    <div class="center-dropdown">
+      <select id="coefModeSelect">
+        <option>Accept any change</option>
+        <option>Keep current coefficient</option>
+      </select>
+    </div>
+
+    <div class="warming-row">
+      <span>Warming up the bet</span>
+      <div class="toggle" id="warmingToggle"></div>
+    </div>
+
+    <button class="btn-cyan place-bet-btn" id="placeBetBtn">PLACE A BET</button>
+
+    <div class="match-row">
+      <div>
+        <div class="match-title">India -Sri lanka</div>
+        <div class="match-sub">Over, Total Runs Team 2. Quick events: ...</div>
+      </div>
+      <div class="coef-box">
+        <div class="coef-label">Coefficient</div>
+        <div class="coef-val" id="coefVal">x1.3</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <div>ID: #319622</div>
+        <div>License end: <span id="licenseEndTxt">18.01.2027 , 16:17:06(UTC 0)</span></div>
+      </div>
+      <div class="footer-right">
+        <div>Version: 1.1.01</div>
+        <div>Connection status: <span id="connStatus" class="status-on">ON</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: HTTP PROXY -->
+  <div class="view" id="view-http">
+    <div class="http-header">
+      HTTP
+      <button class="http-close" id="closeHttpBtn">✕</button>
+    </div>
+
+    <div class="http-label">IP :</div>
+    <input class="http-input" id="proxyIp" placeholder="" />
+
+    <div class="http-grid">
+      <div>
+        <div class="http-label">USERNAME :</div>
+        <input class="http-input" id="proxyUser" placeholder="" />
+      </div>
+      <div>
+        <div class="http-label">PASSWORD :</div>
+        <input class="http-input" id="proxyPass" type="password" placeholder="" />
+      </div>
+    </div>
+
+    <button class="btn-cyan connect-btn" id="connectBtn">CONNECT</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
