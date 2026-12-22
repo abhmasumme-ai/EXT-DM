@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Eagle</title>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" id="brand">
+      <img src="../icons/icon128.png" class="logo" alt="Eagle logo">
+    </div>
+
+    <div class="actions">
+      <span class="actions-label">Activate</span>
+      <button class="toggle" id="activateToggle" role="switch" aria-checked="false" aria-label="Activate app"></button>
+      <button class="icon-btn" id="httpProxyBtn" title="HTTP proxy setup">
+        <img src="../icons/proxy_settings.svg" alt="">
+      </button>
+      <button class="icon-btn" id="popoutBtn" title="Open in separate window">
+        <img src="../icons/separate_window.svg" alt="">
+      </button>
+    </div>
+  </header>
+
+  <!-- View 1: License -->
+  <main class="view active" id="view-license">
+    <div class="card license-card">
+      <h1>Welcome</h1>
+      <p class="muted">Enter a license key to preview the dashboard.</p>
+      <input class="input" id="licenseInput" placeholder="License key" autocomplete="off" spellcheck="false">
+      <button class="btn" id="applyLicenseBtn">Apply</button>
+    </div>
+  </main>
+
+  <!-- View 2: Dashboard -->
+  <main class="view" id="view-main">
+    <button class="mode-btn" id="changeModeBtn">
+      Change mode <img src="../icons/change_mode.svg" alt="">
+    </button>
+
+    <section class="card">
+      <div class="grid-2">
+        <label class="field">
+          <span>Wallet type</span>
+          <select class="input" id="walletSelect">
+            <option>Main account (INR)</option>
+            <option>Bonus account</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Bet amount</span>
+          <input class="input align-right" id="betAmount" inputmode="numeric" value="10000">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>When the coefficient changes</span>
+        <select class="input" id="coefModeSelect">
+          <option>Accept any change</option>
+          <option>Keep current coefficient</option>
+        </select>
+      </label>
+
+      <div class="switch-row">
+        <span>Warming up the bet</span>
+        <button class="toggle" id="warmingToggle" role="switch" aria-checked="true" aria-label="Warming up the bet"></button>
+      </div>
+    </section>
+
+    <button class="btn" id="placeBetBtn">Place a bet</button>
+
+    <section class="card match">
+      <div class="match-info">
+        <div class="match-title">India - Sri Lanka</div>
+        <div class="match-sub">Over, Total Runs Team 2. Quick events</div>
+        <div class="muted">Sample data</div>
+      </div>
+      <div class="coef">
+        <span>Coefficient</span>
+        <strong>x1.3</strong>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Version 1.1</span>
+      <span><i class="dot"></i>Not connected (demo)</span>
+    </footer>
+  </main>
+
+  <!-- View 3: HTTP proxy -->
+  <main class="view" id="view-http">
+    <div class="view-header">
+      <h2>HTTP Proxy</h2>
+      <button class="icon-btn close" id="closeHttpBtn" title="Close">✕</button>
+    </div>
+
+    <div class="card">
+      <label class="field">
+        <span>IP address</span>
+        <input class="input" id="proxyIp" placeholder="192.168.0.1" autocomplete="off">
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span>Username</span>
+          <input class="input" id="proxyUser" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input class="input" id="proxyPass" type="password" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <button class="btn" id="connectBtn">Connect</button>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="../js/popup.js"></script>
+</body>
+</html>
